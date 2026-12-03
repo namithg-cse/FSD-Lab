@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
+import path from "node:path";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   experimental: {
     agentFeedback: true,
   },
@@ -14,6 +14,7 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+    root: path.resolve(__dirname),
   },
 };
 

@@ -16,7 +16,7 @@ export function calculate({
   lpgKg = n(lpgKg);
   wasteKg = n(wasteKg);
   gridFactor = n(gridFactor) || 0.71;
-  if (!(diet in D)) diet = "mixed";
+  if (!Object.hasOwn(D, diet)) diet = "mixed";
   const k = Object.fromEntries(Object.keys(T).map((m) => [m, n(km[m])]));
   const breakdown = {
     electricity: kwh * gridFactor,

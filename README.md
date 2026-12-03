@@ -207,6 +207,7 @@ Root `package.json`:
 │       ├── calc.js                  # Emission factors, calculate(), recommendations, benchmarks
 │       ├── index.js                 # Express app, MongoDB model, auth middleware, routes, Scalar docs
 │       └── openapi.js               # OpenAPI 3 spec rendered at /docs
+│       └── validation.js            # Zod input schemas and Express validation middleware
 ├── frontend                         # Next.js app (App Router)
 │   ├── app
 │   │   ├── api

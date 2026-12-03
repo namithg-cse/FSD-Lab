@@ -1,17 +1,6 @@
-// backend/src/validation.js
-// Zod validation for POST /api/calculate (and the calculate part of POST /api/footprints).
-// Install first:  npm --prefix backend install zod
-//
-// ASSUMPTIONS (check against calc.js and adjust):
-//  - Backend uses ES modules ("type": "module" in backend/package.json).
-//    If it uses CommonJS, replace the imports/exports as noted at the bottom.
-//  - Diet keys match the README: vegan, vegetarian, pescatarian, mixed, meat-heavy
-//    (if calc.js uses "meat_heavy" or "meatHeavy", change DIETS below).
-//  - Transport keys inside `km`: car, motorbike, bus, rail, flight.
-
 import { z } from "zod";
 
-const DIETS = ["vegan", "vegetarian", "pescatarian", "mixed", "meat-heavy"];
+const DIETS = ["vegan", "vegetarian", "pescatarian", "mixed", "meat_heavy"];
 
 // A non-negative number with a sane upper bound (per month).
 const amount = (max, label) =>
@@ -29,7 +18,7 @@ const optionalAmount = (max, label) => amount(max, label).default(0);
 const kmSchema = z
   .object({
     car: optionalAmount(100000, "Car km"),
-    motorbike: optionalAmount(100000, "Motorbike km"),
+    bike: optionalAmount(100000, "Bike km"),
     bus: optionalAmount(100000, "Bus km"),
     rail: optionalAmount(100000, "Rail km"),
     flight: optionalAmount(50000, "Flight km"),
@@ -46,12 +35,6 @@ export const calcInputSchema = z
     km: kmSchema,
     lpgKg: optionalAmount(1000, "LPG (kg)"),
     wasteKg: optionalAmount(5000, "Waste (kg)"),
-    // Optional override of the grid emission factor (kg CO2e per kWh).
-    gridFactor: z
-      .number({ invalid_type_error: "gridFactor must be a number" })
-      .min(0, "gridFactor cannot be negative")
-      .max(2, "gridFactor looks too high (max 2 kg CO2e/kWh)")
-      .optional(),
   })
   .strict(); // remove .strict() if the frontend sends extra fields you don't want to reject
 
@@ -73,8 +56,3 @@ export function validate(schema) {
     next();
   };
 }
-
-// --- CommonJS version (if backend is not "type": "module") ---
-// const { z } = require("zod");
-// ...same code...
-// module.exports = { calcInputSchema, validate };
